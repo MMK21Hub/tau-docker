@@ -16,5 +16,5 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - DOMAINS=terraria.slevel.xyz
+      - DOMAINS=terraria.slevel.xyz,vpn.hous.slevel.xyz
       - PROXIED=false
