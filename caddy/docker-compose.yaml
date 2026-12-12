@@ -1,0 +1,33 @@
+# Adapted from my RPi Docker config
+services:
+  caddy:
+    image: caddy-cloudflare:2
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - secrets.env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+      - "100.64.2.30:2019:2018" # Metrics endpoint (only on Tailscale)     
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./caddyfiles:/etc/caddy/caddyfiles
+      - /data/caddy/data:/data
+      - /data/caddy/config:/config
+      #- /srv:/srv
+      - ./static:/srv/static
+    networks:
+      - caddy_network
+
+# We don't need caddy_network here, but kept for consistency with rpi
+networks:
+  caddy_network:
+    name: caddy_network
+    driver: bridge
+    # Making this an ipv6 network caused connections within Docker to fail with errors like
+    # dial tcp [::1]:3050: connect: connection refused
+    # enable_ipv6: true

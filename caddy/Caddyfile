@@ -1,0 +1,226 @@
+{
+    email mmk21.spam+tau@gmail.com
+    acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+
+    admin :2019 {
+    	origins http://localhost:2019 http://tau.ts.slevel.xyz:2019 :2019
+    }
+}
+
+# Make metrics available to other programs
+http://:2018 {
+    handle /metrics {
+        reverse_proxy 127.0.0.1:2019
+    }
+    handle {
+        respond "Full Caddy admin API is not available here" 404
+    }
+}
+
+home.slevel.xyz {
+    reverse_proxy http://rpi.ts.slevel.xyz:8123
+}
+
+photos.slevel.xyz {
+    # Immich
+    reverse_proxy http://tau.slevel.xyz:2283
+}
+
+192.168.1.20:2024, rpi.fritz.box:2024 {
+    # Immich - for Android devices that don't like .local hostnames
+    reverse_proxy http://tau.slevel.xyz:2283
+    tls internal
+}
+
+https://ping.slevel.xyz, http://ping.slevel.xyz {
+    respond "Pong! (from tau)"
+}
+
+# Warning: this site is not in the docker-compose-configs git repo!
+star.slevel.xyz {
+    root * /srv/basic-webpage/
+    file_server
+    header /api Content-Type application/json
+}
+
+# # Static file hosting
+# static.slevel.xyz {
+#     root * ./static
+# 
+#     #  Allow directory listing for the extracted ZIP file
+#     handle_path /PMT-Predicted-Paper-2025-OCR-A-Physics-A-level/* {
+#         root ./static/PMT-Predicted-Paper-2025-OCR-A-Physics-A-level
+#         file_server browse
+#     }
+# 
+#     # Disallow directory listings for other paths
+#     handle {
+#         file_server
+#     }
+# }
+ 
+# import caddyfiles/birthday-card.caddy
+
+grafana.slevel.xyz {
+    reverse_proxy http://grafana:3000
+}
+
+# Hide and Squeak
+has.slevel.xyz {
+    reverse_proxy http://rpi.ts.slevel.xyz:3011
+}
+
+todo.slevel.xyz {
+	reverse_proxy http://rpi.ts.slevel.xyz:3456
+}
+
+geohash.slevel.xyz {
+    reverse_proxy http://rpi.ts.slevel.xyz:3506
+}
+
+coolify-ui.slevel.xyz {
+    # Based on solution posted on Discord by @icanflyit
+    # https://discord.com/channels/459365938081431553/1313932413407199372/1313993377381089340
+    handle /app/* {
+        reverse_proxy sunny.ts.slevel.xyz:6001
+    }
+    handle /terminal/ws {
+        reverse_proxy sunny.ts.slevel.xyz:6002
+    }
+    reverse_proxy http://sunny.ts.slevel.xyz:8000
+}
+
+# coolerify-ui.slevel.xyz {
+#     handle /app/* {
+#         reverse_proxy coolify:6001
+#     }
+#     handle /terminal/ws {
+#         reverse_proxy coolify:6002
+#     }
+#     reverse_proxy http://coolify:8000
+# }
+
+# http://amber.slevel.xyz {
+#     file_server
+#     root * ./static
+#     rewrite * amber.jpeg
+# }
+
+# # Esther purchased amber.dog so I'm hosting this wonderful image she made
+# amber.dog, https://amber.slevel.xyz {
+#     file_server
+#     root * ./static
+#     rewrite * amber.jpeg
+# }
+
+http://testinggg.slevel.xyz {
+    respond "This is a test site."
+}
+
+http://cad.slevel.xyz {
+    respond "This is a test site. CAD!"
+}
+
+https://loki.slevel.xyz {
+	reverse_proxy http://rpi.ts.slevel.xyz:3050
+	basicauth {
+		Testing $2a$14$uQ5wN8H9nBek4ODp0QJPoe1XrYDENDpgo7MI8E/w69b.SSJsPTFKu
+		nephthys $2a$14$eW6ZxawujobwMVucFqznCemHgq7oePGZF.0T.DvFtfsIFL2T4O6By
+	}
+}
+
+timetable.slevel.xyz {
+    reverse_proxy http://rpi.ts.slevel.xyz:3250
+}
+
+me.slevel.xyz,
+mish.slevel.xyz {
+	reverse_proxy http://rpi.ts.slevel.xyz:3112
+}
+
+flavortown-support-stats.slevel.xyz, support-stats.slevel.xyz {
+	reverse_proxy http://rpi.ts.slevel.xyz:3083
+}
+
+# http://jitsi.slevel.xyz:80 {
+	# reverse_proxy http://192.168.1.101:80
+# }
+
+# https://jitsi.slevel.xyz {
+# 	reverse_proxy https://192.168.1.101:443 {
+# 	    transport http {
+# 	        tls_insecure_skip_verify
+# 	    }
+# 	}
+# }
+# 
+# https://auth.jitsi.slevel.xyz {
+# 	reverse_proxy http://192.168.1.101:6767
+# }
+
+unifi.slevel.xyz {
+	reverse_proxy https://tau.ts.slevel.xyz:11443 {
+	    transport http {
+	        tls_insecure_skip_verify
+	    }
+	}
+}
+
+ghost.slevel.xyz {
+	reverse_proxy http://rpi.ts.slevel.xyz:3884
+}
+
+campus.slevel.xyz, hous.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:8123
+}
+
+git.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:3002
+}
+
+music.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:4533
+}
+
+soulseek.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:5030
+}
+
+# jelly-stats.slevel.xyz {
+# 	reverse_proxy http://jelly-stats:3000
+# }
+
+proxmox.megabase.slevel.xyz {
+	reverse_proxy https://megabase.ts.slevel.xyz:8006 {
+	    transport http {
+	        tls_insecure_skip_verify
+	    }
+	}
+	tls internal
+}
+
+homebox.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:7745
+}
+
+airtrail.slevel.xyz {
+	reverse_proxy http://rpi.ts.slevel.xyz:3649
+}
+
+music.home.slevel.xyz, audio.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:8095
+}
+
+archive.slevel.xyz, *.archive.slevel.xyz {
+	reverse_proxy http://tau.slevel.xyz:5797
+}
+
+go.slevel.xyz {
+	redir https://me.slevel.xyz
+	redir /neopixel-thermometer https://github.com/hackclub/pixeldust/tree/master/submissions/NeoPixel%20thermometer permanent
+}
+
+admin.vpn.hous.slevel.xyz, wg-easy.slevel.xyz {
+	reverse_proxy http://tau.ts.slevel.xyz:51821
+}
+
