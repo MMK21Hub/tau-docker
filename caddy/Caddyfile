@@ -1,10 +1,10 @@
 {
     email mmk21.spam+tau@gmail.com
     acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-
     admin :2019 {
     	origins http://localhost:2019 http://tau.ts.slevel.xyz:2019 :2019
     }
+    metrics
 }
 
 # Make metrics available to other programs
