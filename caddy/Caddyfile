@@ -13,7 +13,7 @@ http://:2018 {
         reverse_proxy 127.0.0.1:2019
     }
     handle {
-        respond "Full Caddy admin API is not available here" 404
+        respond "Full Caddy admin API is not available here!" 404
     }
 }
 
@@ -224,3 +224,7 @@ admin.vpn.hous.slevel.xyz, wg-easy.slevel.xyz {
 	reverse_proxy http://tau.ts.slevel.xyz:51821
 }
 
+https://t3code.slevel.xyz:1443 {
+  #bind 100.64.2.30
+  reverse_proxy http://tau.ts.slevel.xyz:3773
+}

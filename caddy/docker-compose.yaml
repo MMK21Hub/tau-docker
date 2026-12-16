@@ -10,9 +10,10 @@ services:
       - secrets.env
     ports:
       - "80:80"
-      - "443:443"
-      - "443:443/udp"
-      - "100.64.2.30:2019:2018" # Metrics endpoint (only on Tailscale)     
+      - "192.168.0.63:443:443" # Web-facing HTTPS
+      - "192.168.0.63:443:443/udp" # Web-facing HTTPS (QUIC)
+      - "100.64.2.30:2019:2018" # Metrics endpoint (only on Tailscale)
+      - "100.64.2.30:443:1443" # Tailscele-only HTTPS services
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./caddyfiles:/etc/caddy/caddyfiles

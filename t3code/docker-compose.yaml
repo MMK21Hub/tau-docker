@@ -1,0 +1,19 @@
+services:
+  t3code:
+    image: dizys/t3code-docker:0.28
+    container_name: t3code
+    restart: unless-stopped
+    hostname: tau-t3code
+    ports:
+      - "100.64.2.30:3773:3773"   # T3 Code
+      - "100.64.2.30:3774:3774"   # setup page
+    volumes:
+      - /data/t3code/home:/home/t3        # state, sign-ins, agents and toolchains
+      - /data/t3code/services:/var/lib/t3code/services  # optional services and identities
+      - /data/t3code/workspace:/workspace  # your repositories, one project per git checkout
+    environment:
+      PUID: 1000                # `id -u` on the host
+      PGID: 1000                # `id -g` on the host
+      TZ: Europe/London         # or an IANA zone such as America/Los_Angeles
+    shm_size: 1gb
+    # stop_grace_period: 45s
