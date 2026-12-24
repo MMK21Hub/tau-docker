@@ -1,6 +1,6 @@
 services:
   t3code:
-    image: dizys/t3code-docker:0.28
+    image: dizys/t3code-docker:0.29
     container_name: t3code
     restart: unless-stopped
     hostname: tau-t3code
