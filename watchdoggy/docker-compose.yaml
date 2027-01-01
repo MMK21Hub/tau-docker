@@ -1,0 +1,24 @@
+services:
+  watchdoggy:
+    image: ghcr.io/mmk21hub/watchdoggy:0.3.1
+    init: true
+    restart: unless-stopped
+    # network_mode: host helps with IPv6 mainly
+    network_mode: host
+    environment:
+      WATCHDOGGY_NODE: tau
+      WATCHDOGGY_CONFIG: /etc/watchdoggy/config.yaml
+      WATCHDOGGY_SECRETS: /etc/watchdoggy/secrets.yaml
+    volumes:
+      - ./config.yaml:/etc/watchdoggy/config.yaml:ro
+      - ./secrets.yaml:/etc/watchdoggy/secrets.yaml:ro
+      - /data/watchdoggy/data:/var/lib/watchdoggy
+    # Security stuff...
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777

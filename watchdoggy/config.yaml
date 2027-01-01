@@ -1,0 +1,105 @@
+nodes:
+  rpi:
+    name: rpi
+    fqdn: rpi
+    api: { bind: 100.64.1.20, port: 8999 }
+    local:
+      caddy_health_url: http://100.64.1.20:2019/metrics
+      #caddy_expected_status: 200
+      internet_check_urls:
+        - https://www.cloudflare.com/cdn-cgi/trace
+        - https://api.ipify.org
+      timeout_seconds: 5
+    state:
+      db_path: /var/lib/watchdoggy/state.db
+  tau:
+    name: tau
+    fqdn: tau
+    api: { bind: 100.64.2.30, port: 8999 }
+    ipv6: false
+    local:
+      caddy_health_url: http://100.64.2.30:2019/metrics
+      internet_check_urls:
+        - https://www.cloudflare.com/cdn-cgi/trace
+        - https://api.ipify.org
+      timeout_seconds: 5
+    state:
+      db_path: /var/lib/watchdoggy/state.db
+
+peer:
+  heartbeat_interval_seconds: 10
+  request_timeout_seconds: 5
+  max_clock_skew_seconds: 120
+
+ddns:
+  a: true
+  aaaa: true
+  domains:
+    - home.slevel.xyz
+    - photos.slevel.xyz
+    - terraria.slevel.xyz
+    - ping.slevel.xyz
+    - star.slevel.xyz
+    - static.slevel.xyz
+    - grafana.slevel.xyz
+    - has.slevel.xyz
+    - todo.slevel.xyz
+    - geohash.slevel.xyz
+    - amber.slevel.xyz
+    - testinggg.slevel.xyz
+    - cad.slevel.xyz
+    - loki.slevel.xyz
+    - timetable.slevel.xyz
+    - me.slevel.xyz
+    - mish.slevel.xyz
+    - flavortown-support-stats.slevel.xyz
+    - support-stats.slevel.xyz
+    - unifi.slevel.xyz
+    - ghost.slevel.xyz
+    - campus.slevel.xyz
+    - hous.slevel.xyz
+    - git.slevel.xyz
+    - music.slevel.xyz
+    - soulseek.slevel.xyz
+    #- proxmox.megabase.slevel.xyz - is a CNAME, no need for DDNS
+    - homebox.slevel.xyz
+    - airtrail.slevel.xyz
+    - music.home.slevel.xyz
+    - audio.slevel.xyz
+    - archive.slevel.xyz
+    - go.slevel.xyz
+    - admin.vpn.hous.slevel.xyz
+    - { domain: "vpn.hous.slevel.xyz", valid_nodes: [tau]}
+    - wg-easy.slevel.xyz
+    - jelly-stats.slevel.xyz
+    - jitsi.slevel.xyz
+    - auth.jitsi.slevel.xyz
+    - mc.slevel.xyz
+    - { domain: "fritz.rpi.slevel.xyz", valid_nodes: [rpi] }
+    - coolerify-ui.slevel.xyz
+    #- { domain: "t3code.slevel.xyz", valid_nodes: [tau] } - also CNAME
+    - presents.slevel.xyz
+
+cloudflare:
+  token_env: CF_API_TOKEN
+  zone_id: d33b0627a6174a2b5ca34308cd16140b
+  ttl_seconds: 60
+  proxied: false
+
+monitoring:
+  interval_seconds: 10
+  failure_window_seconds: 180
+  health_url: https://ping.slevel.xyz
+
+ip_discovery:
+  # At least two services per family; all successful answers must agree.
+  ipv4_services:
+    - https://ip.notable.app
+    - https://ipv4.myip.wtf/text
+    - https://ipv4.icanhazip.com
+  ipv6_services:
+    - https://api64.ipify.org
+    - https://ipv6.icanhazip.com
+
+logging:
+  level: INFO

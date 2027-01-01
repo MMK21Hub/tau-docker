@@ -2,3 +2,5 @@
 *.secret
 *.secrets
 *.key
+secret.*
+secrets.*
