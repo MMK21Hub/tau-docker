@@ -1,0 +1,11 @@
+services:
+  baserow:
+    container_name: baserow
+    image: baserow/baserow:3.0.3
+    environment:
+      BASEROW_PUBLIC_URL: 'https://database.slevel.xyz'
+    ports:
+      - "100.64.2.30:3477:80"
+      - "100.64.2.30:3478:443"
+    volumes:
+      - /data/baserow:/baserow/data
